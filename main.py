@@ -6,6 +6,15 @@ override the output directory for local testing; default is /output).
 Stdlib only, no network, no file reads, deterministic.
 """
 
+# Why the formula is scene-locked: the LOCK string is pasted verbatim into
+# every prompt so the model cannot re-describe Milo differently per scene,
+# and seed 42 plus the fixed TEMPLATE (palette, lens, fps, audio motif)
+# removes the other drift axes — lighting, framing, and sound stay pinned
+# while only the action line changes. That is why the workflow can reject
+# shots purely on eyes/chest/tail mismatch: everything else is already
+# deterministic by construction, so a mismatch can only come from the model
+# ignoring the LOCK, which means regenerate, not reword.
+
 import os
 
 ENTRY = (
